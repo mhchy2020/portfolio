@@ -84,12 +84,14 @@ nav{
 }
 
 .profile-pic{
-    width:130px;
-    height:130px;
+    width:220px;
+    height:220px;
     border-radius:50%;
     object-fit:cover;
     border:4px solid var(--accent);
-    margin-bottom:12px;
+     margin:10px auto 18px;
+    display:block;
+    /* margin-bottom:12px; */
 }
 
 .hero h1{
@@ -101,13 +103,20 @@ nav{
     margin-top:6px;
 }
 
+#about.active{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
 /* CONTENT PANEL */
 
 .content-container{
     flex:1;
     display:flex;
     justify-content:center;
-    padding:0 25px 20px;
+    padding: 10px;
     min-height:0;
 }
 
@@ -141,10 +150,6 @@ nav{
     margin-bottom:10px;
 }
 
-.details{
-    display: flex;
-    gap: 10px;
-}
 
 /* PROJECTS */
 
@@ -212,6 +217,17 @@ footer{
     border-top:1px solid rgba(255,255,255,0.08);
 }
 
+.social-link{
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.social-link img{
+    width: 20px;
+    height: 20px;
+}
+
 @media(max-width:768px){
 
     body{
@@ -250,16 +266,12 @@ footer{
 About
 </button>
 
-<button class="tab" onclick="showSection('contact', this)">
-Contact
-</button>
-
-<button class="tab" onclick="showSection('resume', this)">
-Resume
-</button>
-
 <button class="tab" onclick="showSection('experience', this)">
 Experience
+</button>
+
+<button class="tab" onclick="showSection('certifications', this)">
+Certifications
 </button>
 
 <button class="tab" onclick="showSection('projects', this)">
@@ -274,23 +286,6 @@ Skills
 
 </nav>
 
-<!-- HERO -->
-
-<section class="hero">
-
-<img
-src="images/profile_picture.jpg"
-alt="Profile Picture"
-class="profile-pic">
-
-<h1>Maharshi Chaudhary</h1>
-
-<p>
-Software Engineer | Full Stack Developer
-</p>
-
-</section>
-
 <!-- CONTENT -->
 
 <div class="content-container">
@@ -301,85 +296,23 @@ Software Engineer | Full Stack Developer
 
 <div id="about" class="section active">
 
-<h2>About Me</h2>
-
-<p>
-AI Engineer and Full-Stack Developer focused on building intelligent, scalable systems that bridge machine learning and real-world 
-applications. Experienced in developing mobile and backend solutions alongside deep learning models, including computer 
-vision and semantic segmentation. Proficient in Python, TensorFlow, Keras, and modern web and mobile technologies, with a 
-strong emphasis on clean architecture, performance, and user experience. A proactive problem solver who thrives in collaborative 
-environments and continuously adapts to emerging technologies
-</p>
-
-</div>
-
-<!-- CONTACT -->
-
-<div id="contact" class="section">
-
-<h2>Contact Details</h2>
-
-<p class="details">
-    <img 
-    src="images/email.png"
-    alt="mail"
-    height="30"
-    width="30">
-
-    <a href="mailto:mmchaudhary37@gmail.com">
-        mmchaudhary37@gmail.com
-    </a>
-</p>
-<p class="details">
     <img
-src="images/location.png"
-alt="location"
-height="30"
-width="30">
-    Sydney, Australia
-</p>
+        src="images/profile_picture.jpg"
+        alt="Profile Picture"
+        class="profile-pic">
 
-<p class="details">
-<img
-src="images/github.png"
-alt="github"
-height="30"
-width="30">
-<a href="https://github.com/mhchy2020">
-github.com/mhchy2020
-</a>
-</p>
+    <h1>Maharshi Chaudhary</h1>
 
-<p class="details">
-<img
-src="images/linkedin.png"
-alt="linkedin"
-height="30"
-width="30">
-<a href="https://www.linkedin.com/in/mm37/
-">
-linkedin.com/in/mm37
-</a>
-</p>
+    <p class="hero-intro">
+        AI Engineer & Full-Stack Developer focused on building intelligent, scalable applications.
+    </p>
 
-</div>
-
-<!-- RESUME -->
-
-<div id="resume" class="section">
-
-<h2>Resume</h2>
-
-<p>
-Download my latest resume below.
-</p>
-
-<a
-class="resume-btn"
-href="Maharshi_Chaudhary.pdf"
-target="_blank">
-Download Resume
-</a>
+    <a
+        class="resume-btn"
+        href="Maharshi_Chaudhary.pdf"
+        target="_blank">
+        Resume
+    </a>
 
 </div>
 
@@ -422,7 +355,7 @@ full-stack environment<br>
 </div>
 
 <!-- PROJECTS -->
-
+<div class="content-scroll">
 <div id="projects" class="section">
 
 <h2>Projects</h2>
@@ -466,6 +399,31 @@ full-stack environment<br>
 </div>
 
 </div>
+</div>
+
+<!-- CERTIFICATIONS -->
+
+<div id="certifications" class="section">
+
+    <h2>Certifications</h2>
+
+    <div class="experience">
+        <h3>AWS Certified Cloud Practitioner</h3>
+        <p>
+            <i>Amazon Web Services (AWS) | 2026</i><br><br>
+            Foundational certification demonstrating knowledge of AWS Cloud concepts,
+            core services, security, pricing, and cloud architecture.
+        </p>
+
+        <a
+            class="resume-btn"
+            href="https://www.credly.com/badges/0d6e4be4-d249-4df0-915e-02e12c5966ba/public_url"
+            target="_blank">
+            View Certificate
+        </a>
+    </div>
+
+</div>
 
 <!-- SKILLS -->
 
@@ -506,12 +464,20 @@ full-stack environment<br>
 
 <footer>
 
-<a href="https://github.com/mhchy2020">GitHub</a>
+<a href="https://github.com/mhchy2020" class="social-link">
+    <img src="images/github.png" alt="GitHub">
+    <span>GitHub</span>
+</a>
 
-<a href="https://www.linkedin.com/in/mm37/
-">LinkedIn</a>
+<a href="https://www.linkedin.com/in/mm37/" class="social-link">
+    <img src="images/linkedin.png" alt="LinkedIn">
+    <span>LinkedIn</span>
+</a>
 
-<a href="mailto:mmchaudhary37@gmail.com">Email</a>
+<a href="mailto:mmchaudhary37@gmail.com" class="social-link">
+    <img src="images/email.png" alt="email">
+    <span>Email</span>
+</a>
 
 </footer>
 
